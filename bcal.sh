@@ -1,7 +1,5 @@
 #!/bin/bash
 
-./event_task_saving.sh
-
 declare -ix year=$(date +%Y)
 declare -ix date=$(date +%d)
 declare -ix month=$(date +%m)
@@ -17,6 +15,9 @@ declare -ix days_in_week=7
 declare cur_day=($(date +%d) $(date +%m) $(date +%Y))
 
 create_month_grid () {
+    
+
+
     export cal_grid=
 
     declare -i inc=0
@@ -27,7 +28,7 @@ create_month_grid () {
                 if [[ $inc -lt 10 ]]; then
                     if [[ $inc -eq ${cur_day[0]} && $month -eq ${cur_day[1]} && $year -eq ${cur_day[2]} ]]; then
                         cal_grid+="\e[33m[*0$inc*]\e[0m"
-                    #elif [[  ]]
+                    #elif [[  ]] for events and tasks
                     else
                         cal_grid+="[ 0$inc ]"
                     fi
@@ -48,10 +49,10 @@ create_month_grid () {
 }; export -f create_month_grid
 
 selectable_options="
-[1] Set event
-[2] Set task
-[3] View today's schedule
-[4] Navigate calender
+[1] Navigate calender
+[2] Set event
+[3] Set task
+[4] View today's schedule
 [5] Exit
 "
 
@@ -68,8 +69,11 @@ function print_header_date {
     echo $header_text
 }; export -f print_header_date
 
+source ./event_task_saving.sh
+initilize_json_save
+
 while true; do
-    #clear
+    clear
     
     print_header_date
     echo
@@ -79,10 +83,10 @@ while true; do
     read -n 1 -p "What to do! " option
 
     case $option in
-        1)./setting_event.sh;;
-        2);;
-        3);;
-        4)./calender_nav.sh;;
+        1)./calender_nav.sh;;
+        2)./setting_event.sh;;
+        3)./setting_task.sh;;
+        4);;
         5)
             echo -e "\nStay on task!"
             break
