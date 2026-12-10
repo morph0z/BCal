@@ -1,13 +1,15 @@
+#!/bin/bash
+
 clear
 
 #save cur day with month and year
 declare cur_day=($(date +%d) $(date +%m) $(date +%Y))
 
 selectable_options="
-[1] Forward a month
-[2] Backwards a month
-[3] Forwards a year
-[4] Backwards a year
+[1] Backwards a month
+[2] Forward a month
+[3] Backwards a year
+[4] Forwards a year
 [5] Exit
 "
 
@@ -37,14 +39,6 @@ while true; do
 
     case $option in
         '1')
-            month_pos+=1
-
-            if [[ $month_pos -gt 12 ]]; then
-                month_pos=1
-                year_pos+=1
-            fi
-        ;;
-        '2')
             month_pos=$(( $month_pos - 1 ))
 
             if [[ $month_pos -le 0 ]]; then
@@ -52,8 +46,16 @@ while true; do
                 year_pos=$(( $year_pos - 1 ))
             fi
         ;;
-        '3')year_pos+=1;;
-        '4')year_pos=$(( $year_pos - 1 ));;
+        '2')
+            month_pos+=1
+
+            if [[ $month_pos -gt 12 ]]; then
+                month_pos=1
+                year_pos+=1
+            fi
+        ;;
+        '3')year_pos=$(( $year_pos - 1 ));;
+        '4')year_pos+=1;;
         '5')break; ./bcal.sh ;;
     esac
 

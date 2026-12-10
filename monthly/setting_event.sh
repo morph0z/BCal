@@ -3,7 +3,7 @@
 clear
 
 declare -ix year=$(date +%Y)
-declare -ix date=$(date +%d)
+declare -ix date=$((10#$(date +%d)))
 declare -ix month=$(date +%m)
 declare month_text=$(date +%B)
 #Random flipping blog is goated https://sleeplessbeastie.eu/2013/03/24/how-to-get-number-of-days-in-a-month-using-shell-commands/
@@ -14,7 +14,7 @@ declare -ix weeks_in_month=5
 declare -ix days_in_week=7
 
 
-color_options='View color 
+colour_options='View colour 
 (
 - Red
 - Green
@@ -36,18 +36,18 @@ function setting_by_date {
     #Color----------
     while true; do
         echo
-        read -p $color_options event_color
+        read -p "$colour_options" event_colour
 
-        proper_color_name=''
-        case $event_color in
-            Red|red|r)proper_color_name='Red';;
-            Green|green|g)proper_color_name='Green';;
-            Blue|blue|b)proper_color_name='Blue';;
-            Cyan|cyan|c)proper_color_name='Cyan';;
-            Magenta|magenta|m)proper_color_name='Magenta';;
+        proper_colour_name=''
+        case $event_colour in
+            Red|red|r)proper_colour_name='Red';;
+            Green|green|g)proper_colour_name='Green';;
+            Blue|blue|b)proper_colour_name='Blue';;
+            Cyan|cyan|c)proper_colour_name='Cyan';;
+            Magenta|magenta|m)proper_colour_name='Magenta';;
             *)echo -e "\e[31mColor not in list!\e[0m"; continue;;
         esac
-        if [[ ! -z $event_color ]]; then break; fi
+        if [[ ! -z $event_colour ]]; then break; fi
     done
     
     #Date-Year----------
@@ -124,8 +124,8 @@ function setting_by_date {
     start_date=($first_day $first_month $first_year)
     end_date=($last_day $last_month $last_year)
 
-    source ./event_task_saving.sh 
-    save_event_json start_date[@] end_date[@] "$event_name" "$proper_color_name"
+    source monthly/event_task_saving.sh 
+    save_event_json start_date[@] end_date[@] "$event_name" "$proper_colour_name"
 }
 
 function setting_by_length {
@@ -141,18 +141,18 @@ function setting_by_length {
     #Color----------
     while true; do
         echo
-        read -p "$color_options" event_color
+        read -p "$colour_options" event_colour
 
-        proper_color_name=''
-        case $event_color in
-            Red|red|r)proper_color_name='Red';;
-            Green|green|g)proper_color_name='Green';;
-            Blue|blue|b)proper_color_name='Blue';;
-            Cyan|cyan|c)proper_color_name='Cyan';;
-            Magenta|magenta|m)proper_color_name='Magenta';;
+        proper_colour_name=''
+        case $event_colour in
+            Red|red|r)proper_colour_name='Red';;
+            Green|green|g)proper_colour_name='Green';;
+            Blue|blue|b)proper_colour_name='Blue';;
+            Cyan|cyan|c)proper_colour_name='Cyan';;
+            Magenta|magenta|m)proper_colour_name='Magenta';;
             *)echo -e "\e[31mColor not in list!\e[0m"; continue;;
         esac
-        if [[ ! -z $event_color ]]; then break; fi
+        if [[ ! -z $event_colour ]]; then break; fi
     done
     
     #Date-Year----------
@@ -208,19 +208,20 @@ function setting_by_length {
                 declare -i ending_year=$first_year
 
                 while [ $ending_day -gt $days_in_chosen_month ]; do
-                    ending_day=$(( $ending_day % $days_in_chosen_month ))
+
+                    ending_day=$(( $ending_day - $days_in_chosen_month ))
                     ending_month+=1
                     if [[ $ending_month -gt 12 ]]; then
-                        ending_month=0
-                        ending_year+=1
+                        ending_month=1
+                        ending_year=202020
                     fi
                 done
 
                 start_date=($first_day $first_month $first_year)
                 end_date=($ending_day $ending_month $ending_year)
 
-                source ./event_task_saving.sh 
-                save_event_json start_date[@] end_date[@] "$event_name" "$proper_color_name"
+                source monthly/event_task_saving.sh 
+                save_event_json start_date[@] end_date[@] "$event_name" "$proper_colour_name"
                 break
             ;;
             '2')
@@ -234,7 +235,12 @@ function setting_by_length {
                 declare -i ending_month=$(( $first_month + $amount_of_months ))
                 declare -i ending_year=$first_year
 
-                while [ $ending_day -gt $days_in_chosen_month ]; do
+                while [[ $ending_month -gt 12 ]]; do
+                    ending_month=$(( $ending_month - 12 ))
+                    ending_year+=1
+                done
+
+                while [[ $ending_day -gt $days_in_chosen_month ]]; do
                     ending_day=$(( $ending_day % $days_in_chosen_month ))
                     ending_month+=1
                     if [[ $ending_month -gt 12 ]]; then
@@ -243,16 +249,11 @@ function setting_by_length {
                     fi
                 done
 
-                while [ $ending_month -gt 12 ]; do
-                    ending_month=$(( $ending_month % 12 ))
-                    ending_year+=1
-                done
-
                 start_date=($first_day $first_month $first_year)
                 end_date=($ending_day $ending_month $ending_year)
 
-                source ./event_task_saving.sh 
-                save_event_json start_date[@] end_date[@] "$event_name" "$proper_color_name"
+                source monthly/event_task_saving.sh 
+                save_event_json start_date[@] end_date[@] "$event_name" "$proper_colour_name"
                 break
             ;;
             *)
@@ -286,6 +287,6 @@ while true; do
     case $option in
         '1')setting_by_date;;
         '2')setting_by_length;;
-        '3')./bcal.sh; break;;
+        '3') break; ./bcal.sh;;
     esac
 done
