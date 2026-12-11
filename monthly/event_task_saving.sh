@@ -113,7 +113,6 @@ else
     read number_of_tasks < $num_tasks_path
 fi
 
-declare -i number_of_tasks=0
 save_task_json () {
     # [0] [1]   [2]
     # day month year

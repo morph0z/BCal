@@ -18,18 +18,18 @@ declare cur_day=($(date +%d) $(date +%m) $(date +%Y))
 
 declare print_color=''
 declare event_or_task=''
-get_print_color() {
-    print_color=None
+get_print_color_event() {
     #loop trough all events to see if day is within one of the events spans
     declare -i day_of_the_month=$1
 
     declare -i event_index=0
-    declare -i task_index=0
+
+    #print_color=None
 
     for ((event_index=0; event_index<$number_of_events; event_index++)); do
 
         declare -i e_start_day=${view_events_start_days[event_index]}
-        declare -i e_start_day=${view_events_end_days[event_index]}
+        declare -i e_end_day=${view_events_end_days[event_index]}
 
         declare -i events_start_month=${view_events_start_months[event_index]}
         declare -i events_start_year=${view_events_start_years[event_index]}
@@ -43,7 +43,7 @@ get_print_color() {
         if [[ $day_of_the_month -eq e_start_day \
         && $month -eq $events_start_month \
         && $year -eq $events_start_year ]]; then
-            print_color=None
+            echo $day_of_the_month EVENT
             event_or_task='Event'
             case "${view_events_colours[event_index]}" in
                 '"Red"')print_color=Red;;
@@ -55,7 +55,6 @@ get_print_color() {
             break
         #Consecuitive days of event within start month
         elif [[ $month -eq $events_start_month && $year -eq $events_start_year ]]; then
-            print_color=None
             if (($events_end_month > $events_start_month || $events_end_year > $events_start_year)); then
                 if (($day_of_the_month >= $e_start_day && $day_of_the_month <= $days_in_month)); then
                     event_or_task='Event'
@@ -68,7 +67,7 @@ get_print_color() {
                     esac
                 fi
             else
-                if (($day_of_the_month >= $e_start_day && $day_of_the_month <= $e_start_day)); then
+                if (($day_of_the_month >= $e_start_day && $day_of_the_month <= $e_end_day)); then
                     event_or_task='Event'
                     case "${view_events_colours[event_index]}" in
                         '"Red"')print_color=Red;;
@@ -82,7 +81,6 @@ get_print_color() {
             break
         #days of event spreading accross months
         elif [[ $month -ne $events_start_month && $month -ne $events_end_month ]]; then
-            print_color=None
             if (($month > $events_start_month || $year > $events_start_year)); then
                 if (($month < $events_end_month && $year <= $events_end_year)); then
                     if (($day_of_the_month >= 1 && $day_of_the_month <= $days_in_month)); then
@@ -100,8 +98,7 @@ get_print_color() {
             break
         #At the last month
         elif [[ $month -eq $events_end_month && $year -eq $events_end_year ]]; then
-            print_color=None
-            if (($day_of_the_month >= 1 && $day_of_the_month <= $e_start_day)); then
+            if (($day_of_the_month >= 1 && $day_of_the_month <= $e_end_day)); then
                 event_or_task='Event'
                 case "${view_events_colours[event_index]}" in
                     '"Red"')print_color=Red;;
@@ -112,12 +109,106 @@ get_print_color() {
                 esac
             fi
             break
-        else print_color=None; event_or_task=''; fi
+        else event_or_task=''; fi
     done
 
-    for ((task_index=0; task_index<$number_of_events; task_index++)); do
+}; export -f get_print_color_event
 
-}; export -f get_print_color
+get_print_color_task() {
+    
+    #loop trough all events to see if day is within one of the events spans
+    declare -i day_of_the_month=$1
+
+    declare -i task_index=0
+
+    print_color=None
+
+    for ((task_index=0; task_index<$number_of_tasks; task_index++)); do        
+        
+        declare -i t_start_day=${view_tasks_start_days[task_index]}
+        declare -i t_end_day=${view_tasks_end_days[task_index]}
+
+        declare -i tasks_start_month=${view_tasks_start_months[task_index]}
+        declare -i tasks_start_year=${view_tasks_start_years[task_index]}
+
+        declare -i tasks_end_month=${view_tasks_end_months[task_index]}
+        declare -i tasks_end_year=${view_tasks_end_years[task_index]}
+        
+        declare -i first_month_days=$(cal ${view_tasks_start_months[task_index]} ${view_tasks_start_years[task_index]} |grep -E -v [a-z] |wc -w)
+
+        #First day of task
+        if [[ $day_of_the_month -eq t_start_day \
+        && $month -eq $tasks_start_month \
+        && $year -eq $tasks_start_year ]]; then
+            echo $day_of_the_month TASK
+            event_or_task='Task'
+            case "${view_tasks_colours[task_index]}" in
+                '"Red"')print_color=Red;;
+                '"Green"')print_color=Green;;
+                '"Blue"')print_color=Blue;;
+                '"Cyan"')print_color=Cyan;;
+                '"Magenta"')print_color=Magenta;;
+            esac
+            break
+        #Consecuitive days of task within start month
+        elif [[ $month -eq $tasks_start_month && $year -eq $tasks_start_year ]]; then
+            if (($tasks_end_month > $tasks_start_month || $tasks_end_year > $tasks_start_year)); then
+                if (($day_of_the_month >= $t_start_day && $day_of_the_month <= $days_in_month)); then
+                    event_or_task='Task'
+                    case "${view_tasks_colours[task_index]}" in
+                        '"Red"')print_color=Red;;
+                        '"Green"')print_color=Green;;
+                        '"Blue"')print_color=Blue;;
+                        '"Cyan"')print_color=Cyan;;
+                        '"Magenta"')print_color=Magenta;;
+                    esac
+                fi
+            else
+                if (($day_of_the_month >= $t_start_day && $day_of_the_month <= $t_end_day)); then
+                    event_or_task='Task'
+                    case "${view_tasks_colours[task_index]}" in
+                        '"Red"')print_color=Red;;
+                        '"Green"')print_color=Green;;
+                        '"Blue"')print_color=Blue;;
+                        '"Cyan"')print_color=Cyan;;
+                        '"Magenta"')print_color=Magenta;;
+                    esac
+                fi
+            fi
+            break
+        #days of task spreading accross months
+        elif [[ $month -ne $tasks_start_month && $month -ne $tasks_end_month ]]; then
+            if (($month > $tasks_start_month || $year > $tasks_start_year)); then
+                if (($month < $tasks_end_month && $year <= $tasks_end_year)); then
+                    if (($day_of_the_month >= 1 && $day_of_the_month <= $days_in_month)); then
+                        event_or_task='Task'
+                        case "${view_tasks_colours[task_index]}" in
+                            '"Red"')print_color=Red;;
+                            '"Green"')print_color=Green;;
+                            '"Blue"')print_color=Blue;;
+                            '"Cyan"')print_color=Cyan;;
+                            '"Magenta"')print_color=Magenta;;
+                        esac
+                    fi
+                fi
+            fi
+            break
+        #At the last month
+        elif [[ $month -eq $tasks_end_month && $year -eq $tasks_end_year ]]; then
+            if (($day_of_the_month >= 1 && $day_of_the_month <= $t_end_day)); then
+                event_or_task='Task'
+                case "${view_tasks_colours[task_index]}" in
+                    '"Red"')print_color=Red;;
+                    '"Green"')print_color=Green;;
+                    '"Blue"')print_color=Blue;;
+                    '"Cyan"')print_color=Cyan;;
+                    '"Magenta"')print_color=Magenta;;
+                esac
+            fi
+            break
+        else event_or_task=''; fi
+    done
+}; export -f get_print_color_task
 
 #~~ for events
 #!! for tasks
@@ -162,7 +253,32 @@ create_month_grid () {
         view_events_end_years+=($view_event_end_year)
     done
 
-    #task loop
+    declare -i number_of_tasks
+    read number_of_tasks < $num_tasks_path
+    for ((i=0; i<$number_of_tasks; i++)); do
+        view_task_colour=$(jq '.tasks['"$i"'].colour' $path_tasks_file)
+        view_tasks_names+=$(jq '.tasks['"$i"'].name' $path_tasks_file)
+
+        declare -i view_task_start_day=$(jq '.tasks['"$i"'].startingDay' $path_tasks_file)
+        declare -i view_task_end_day=$(jq '.tasks['"$i"'].endingDay' $path_tasks_file)
+
+        declare -i view_task_start_month=$(jq '.tasks['"$i"'].startingMonth' $path_tasks_file)
+        declare -i view_task_end_month=$(jq '.tasks['"$i"'].endingMonth' $path_tasks_file)
+
+        declare -i view_task_start_year=$(jq '.tasks['"$i"'].startingYear' $path_tasks_file)
+        declare -i view_task_end_year=$(jq '.tasks['"$i"'].endingYear' $path_tasks_file)
+
+        #color, start day, length
+        view_tasks_colours+=($view_task_colour)
+
+        view_tasks_start_days+=($view_task_start_day)
+        view_tasks_start_months+=($view_task_start_month)
+        view_tasks_start_years+=($view_task_start_year)
+
+        view_tasks_end_days+=($view_task_end_day)
+        view_tasks_end_months+=($view_task_end_month)
+        view_tasks_end_years+=($view_task_end_year)
+    done
 
     export cal_grid=
 
@@ -171,21 +287,36 @@ create_month_grid () {
         for ((j=0; j<$days_in_week; j++)); do
             inc+=1
             if [[ $inc -le $days_in_month ]]; then
-                get_print_color $inc
+                get_print_color_task $inc
+                get_print_color_event $inc
+
 
                 if [[ $inc -lt 10 ]]; then
                     if [[ $inc -eq $((10#${cur_day[0]})) && $month -eq $((10#${cur_day[1]})) && $year -eq $((10#${cur_day[2]})) ]]; then
                         cal_grid+="\e[33m[*0$inc*]\e[0m"
                         continue
                     else
-                        case $print_color in
-                            'Red')cal_grid+="\e[31m[~0$inc~]\e[0m";;
-                            'Green')cal_grid+="\e[32m[~0$inc~]\e[0m";;
-                            'Blue')cal_grid+="\e[34m[~0$inc~]\e[0m";;
-                            'Cyan')cal_grid+="\e[36m[~0$inc~]\e[0m";;
-                            'Magenta')cal_grid+="\e[35m[~0$inc~]\e[0m";;
-                            *)cal_grid+="[ 0$inc ]";;
-                        esac
+                        if [[ $event_or_task == 'Event' ]]; then
+                            case $print_color in
+                                'Red')cal_grid+="\e[31m[~0$inc~]\e[0m";;
+                                'Green')cal_grid+="\e[32m[~0$inc~]\e[0m";;
+                                'Blue')cal_grid+="\e[34m[~0$inc~]\e[0m";;
+                                'Cyan')cal_grid+="\e[36m[~0$inc~]\e[0m";;
+                                'Magenta')cal_grid+="\e[35m[~0$inc~]\e[0m";;
+                                *)cal_grid+="[ 0$inc ]";;
+                            esac
+                        elif [[ $event_or_task == 'Task' ]]; then
+                            case $print_color in
+                                'Red')cal_grid+="\e[31m[!0$inc!]\e[0m";;
+                                'Green')cal_grid+="\e[32m[!0$inc!]\e[0m";;
+                                'Blue')cal_grid+="\e[34m[!0$inc!]\e[0m";;
+                                'Cyan')cal_grid+="\e[36m[!0$inc!]\e[0m";;
+                                'Magenta')cal_grid+="\e[35m[!0$inc!]\e[0m";;
+                                *)cal_grid+="[ 0$inc ]";;
+                            esac    
+                        else
+                            cal_grid+="[ 0$inc ]"
+                        fi
                     fi
                 else
                     if [[ $inc -eq $((10#${cur_day[0]})) && $month -eq $((10#${cur_day[1]})) && $year -eq $((10#${cur_day[2]})) ]]; then

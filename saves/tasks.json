@@ -1,1 +1,14 @@
-{ "tasks": [] }
+{
+  "tasks": [
+    {
+      "name": "test teask",
+      "startingDay": 1,
+      "startingMonth": 12,
+      "startingYear": 2026,
+      "endingDay": 5,
+      "endingMonth": 12,
+      "endingYear": 2026,
+      "colour": "Red"
+    }
+  ]
+}
