@@ -86,7 +86,7 @@ save_event_json () {
 
             "endingDay": $jq_end_day|tonumber,
             "endingMonth": $jq_end_month|tonumber,
-            "endingYear": $jq_start_year|tonumber ,
+            "endingYear": $jq_end_year|tonumber ,
 
             "colour": $jq_colour   
         }
@@ -152,7 +152,7 @@ save_task_json () {
 
             "endingDay": $jq_end_day|tonumber,
             "endingMonth": $jq_end_month|tonumber,
-            "endingYear": $jq_start_year|tonumber ,
+            "endingYear": $jq_end_year|tonumber ,
 
             "colour": $jq_colour   
         }

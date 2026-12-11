@@ -1,14 +1,14 @@
 {
   "events": [
     {
-      "name": "test across",
+      "name": "test length",
       "startingDay": 30,
       "startingMonth": 12,
       "startingYear": 2026,
       "endingDay": 3,
       "endingMonth": 1,
       "endingYear": 2027,
-      "colour": "Magenta"
+      "colour": "Green"
     }
   ]
 }

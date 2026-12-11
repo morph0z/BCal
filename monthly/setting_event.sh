@@ -207,13 +207,13 @@ function setting_by_length {
                 declare -i ending_month=$first_month
                 declare -i ending_year=$first_year
 
-                while [ $ending_day -gt $days_in_chosen_month ]; do
+                while (($ending_day > $days_in_chosen_month)); do
 
                     ending_day=$(( $ending_day - $days_in_chosen_month ))
                     ending_month+=1
-                    if [[ $ending_month -gt 12 ]]; then
+                    if (($ending_month > 12)); then
                         ending_month=1
-                        ending_year=202020
+                        ending_year+=1
                     fi
                 done
 
@@ -235,13 +235,13 @@ function setting_by_length {
                 declare -i ending_month=$(( $first_month + $amount_of_months ))
                 declare -i ending_year=$first_year
 
-                while [[ $ending_month -gt 12 ]]; do
+                while (($ending_month > 12)); do
                     ending_month=$(( $ending_month - 12 ))
                     ending_year+=1
                 done
 
-                while [[ $ending_day -gt $days_in_chosen_month ]]; do
-                    ending_day=$(( $ending_day % $days_in_chosen_month ))
+                while (($ending_day > $days_in_chosen_month)); do
+                    ending_day=$(( $ending_day - $days_in_chosen_month ))
                     ending_month+=1
                     if [[ $ending_month -gt 12 ]]; then
                         ending_month=0
