@@ -24,10 +24,7 @@ get_print_color_event() {
 
     declare -i event_index=0
 
-    #print_color=None
-
     for ((event_index=0; event_index<$number_of_events; event_index++)); do
-
         declare -i e_start_day=${view_events_start_days[event_index]}
         declare -i e_end_day=${view_events_end_days[event_index]}
 
@@ -43,7 +40,6 @@ get_print_color_event() {
         if [[ $day_of_the_month -eq e_start_day \
         && $month -eq $events_start_month \
         && $year -eq $events_start_year ]]; then
-            echo $day_of_the_month EVENT
             event_or_task='Event'
             case "${view_events_colours[event_index]}" in
                 '"Red"')print_color=Red;;
@@ -52,7 +48,7 @@ get_print_color_event() {
                 '"Cyan"')print_color=Cyan;;
                 '"Magenta"')print_color=Magenta;;
             esac
-            break
+            continue
         #Consecuitive days of event within start month
         elif [[ $month -eq $events_start_month && $year -eq $events_start_year ]]; then
             if (($events_end_month > $events_start_month || $events_end_year > $events_start_year)); then
@@ -78,7 +74,7 @@ get_print_color_event() {
                     esac
                 fi
             fi
-            break
+            continue
         #days of event spreading accross months
         elif [[ $month -ne $events_start_month && $month -ne $events_end_month ]]; then
             if (($month > $events_start_month || $year > $events_start_year)); then
@@ -95,7 +91,7 @@ get_print_color_event() {
                     fi
                 fi
             fi
-            break
+            continue
         #At the last month
         elif [[ $month -eq $events_end_month && $year -eq $events_end_year ]]; then
             if (($day_of_the_month >= 1 && $day_of_the_month <= $e_end_day)); then
@@ -108,23 +104,22 @@ get_print_color_event() {
                     '"Magenta"')print_color=Magenta;;
                 esac
             fi
-            break
+            continue
         else event_or_task=''; fi
     done
 
 }; export -f get_print_color_event
 
 get_print_color_task() {
-    
+
     #loop trough all events to see if day is within one of the events spans
     declare -i day_of_the_month=$1
 
     declare -i task_index=0
 
-    print_color=None
+   # echo $task_index $number_of_tasks
 
     for ((task_index=0; task_index<$number_of_tasks; task_index++)); do        
-        
         declare -i t_start_day=${view_tasks_start_days[task_index]}
         declare -i t_end_day=${view_tasks_end_days[task_index]}
 
@@ -140,7 +135,6 @@ get_print_color_task() {
         if [[ $day_of_the_month -eq t_start_day \
         && $month -eq $tasks_start_month \
         && $year -eq $tasks_start_year ]]; then
-            echo $day_of_the_month TASK
             event_or_task='Task'
             case "${view_tasks_colours[task_index]}" in
                 '"Red"')print_color=Red;;
@@ -149,7 +143,7 @@ get_print_color_task() {
                 '"Cyan"')print_color=Cyan;;
                 '"Magenta"')print_color=Magenta;;
             esac
-            break
+            continue
         #Consecuitive days of task within start month
         elif [[ $month -eq $tasks_start_month && $year -eq $tasks_start_year ]]; then
             if (($tasks_end_month > $tasks_start_month || $tasks_end_year > $tasks_start_year)); then
@@ -175,7 +169,7 @@ get_print_color_task() {
                     esac
                 fi
             fi
-            break
+            continue
         #days of task spreading accross months
         elif [[ $month -ne $tasks_start_month && $month -ne $tasks_end_month ]]; then
             if (($month > $tasks_start_month || $year > $tasks_start_year)); then
@@ -192,7 +186,7 @@ get_print_color_task() {
                     fi
                 fi
             fi
-            break
+            continue
         #At the last month
         elif [[ $month -eq $tasks_end_month && $year -eq $tasks_end_year ]]; then
             if (($day_of_the_month >= 1 && $day_of_the_month <= $t_end_day)); then
@@ -205,7 +199,7 @@ get_print_color_task() {
                     '"Magenta"')print_color=Magenta;;
                 esac
             fi
-            break
+            continue
         else event_or_task=''; fi
     done
 }; export -f get_print_color_task
@@ -287,7 +281,10 @@ create_month_grid () {
         for ((j=0; j<$days_in_week; j++)); do
             inc+=1
             if [[ $inc -le $days_in_month ]]; then
+                print_color=None
+                #must do task before
                 get_print_color_task $inc
+                #doing event
                 get_print_color_event $inc
 
 
@@ -323,14 +320,27 @@ create_month_grid () {
                         cal_grid+="\e[33m[*$inc*]\e[0m"
                         continue
                     else
-                        case $print_color in
-                            'Red')cal_grid+="\e[31m[~$inc~]\e[0m";;
-                            'Green')cal_grid+="\e[32m[~$inc~]\e[0m";;
-                            'Blue')cal_grid+="\e[34m[~$inc~]\e[0m";;
-                            'Cyan')cal_grid+="\e[36m[~$inc~]\e[0m";;
-                            'Magenta')cal_grid+="\e[35m[~$inc~]\e[0m";;
-                            *)cal_grid+="[ $inc ]";;
-                        esac
+                        if [[ $event_or_task == 'Event' ]]; then
+                            case $print_color in
+                                'Red')cal_grid+="\e[31m[~$inc~]\e[0m";;
+                                'Green')cal_grid+="\e[32m[~$inc~]\e[0m";;
+                                'Blue')cal_grid+="\e[34m[~$inc~]\e[0m";;
+                                'Cyan')cal_grid+="\e[36m[~$inc~]\e[0m";;
+                                'Magenta')cal_grid+="\e[35m[~$inc~]\e[0m";;
+                                *)cal_grid+="[ $inc ]";;
+                            esac
+                        elif [[ $event_or_task == 'Task' ]]; then
+                            case $print_color in
+                                'Red')cal_grid+="\e[31m[!$inc!]\e[0m";;
+                                'Green')cal_grid+="\e[32m[!$inc!]\e[0m";;
+                                'Blue')cal_grid+="\e[34m[!$inc!]\e[0m";;
+                                'Cyan')cal_grid+="\e[36m[!$inc!]\e[0m";;
+                                'Magenta')cal_grid+="\e[35m[!$inc!]\e[0m";;
+                                *)cal_grid+="[ $inc ]";;
+                            esac    
+                        else
+                            cal_grid+="[ $inc ]"
+                        fi
                     fi
                 fi
             fi
@@ -381,7 +391,7 @@ while true; do
         2)monthly/setting_event.sh;;
         3)monthly/setting_task.sh;;
         4)monthly/edit_task_event.sh;;
-        5);;
+        5)daily/todays_schedule.sh;;
         6)
             echo -e "\nStay on task!"
             break

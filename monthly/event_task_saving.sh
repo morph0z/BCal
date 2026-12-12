@@ -102,7 +102,7 @@ save_event_json () {
 
 
 #Task-Saving------------------------------------------------
-declare num_tasks_path="./saves/number_of_tasks.txt"
+declare -x num_tasks_path="./saves/number_of_tasks.txt"
 if [[ ! -e $num_tasks_path ]]; then
     touch $num_tasks_path
     echo 0 > $num_tasks_path
@@ -163,7 +163,6 @@ save_task_json () {
     number_of_tasks+=1
     echo $number_of_tasks > $num_tasks_path
     
-       
 }; export -f save_task_json
 
 #Init-If-Doesn't-Exist------------------------------------------------

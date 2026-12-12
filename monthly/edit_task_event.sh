@@ -111,7 +111,7 @@ read -n 1 -p "What to edit! " option
 months_of_year=(None Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec )
 
 function editing_events {
-    source ./event_task_saving
+    source monthly/event_task_saving.sh 
 
     declare -i index=0
     while true; do
@@ -169,7 +169,7 @@ function editing_events {
                     number_of_events=$(( $number_of_events - 1 ))
                     echo $number_of_events > "./saves/number_of_events.txt"
 
-                    source ./event_task_saving.sh 
+                    source monthly/event_task_saving.sh 
                     save_event_json copy_start_date[@] copy_end_date[@] "$new_name" "${view_event_colour[index]}"
                     sleep 1
                     break
@@ -228,7 +228,7 @@ function editing_events {
 
                     new_start_date=($start_day $start_month $start_year)
 
-                    source ./event_task_saving.sh 
+                    source monthly/event_task_saving.sh 
                     save_event_json new_start_date[@] copy_end_date[@] "${view_event_name[index]}" "${view_event_colour[index]}"
                     sleep 1
                     break
@@ -287,7 +287,7 @@ function editing_events {
 
                     new_end_date=($last_day $last_month $last_year)
 
-                    source ./event_task_saving.sh 
+                    source monthly/event_task_saving.sh  
                     save_event_json copy_start_date[@] new_end_date[@] "${view_event_name[index]}" "${view_event_colour[index]}"
                     sleep 1
                     break
@@ -384,7 +384,7 @@ function editing_events {
 }
 
 function editing_tasks {
-    source ./event_task_saving
+    source monthly/event_task_saving.sh 
 
     declare -i index=0
     while true; do
@@ -501,7 +501,7 @@ function editing_tasks {
 
                     new_start_date=($start_day $start_month $start_year)
 
-                    source ./event_task_saving.sh 
+                    source monthly/event_task_saving.sh  
                     save_task_json new_start_date[@] copy_end_date[@] "${view_task_name[index]}" "${view_task_colour[index]}"
                     sleep 1
                     break
@@ -560,7 +560,7 @@ function editing_tasks {
 
                     new_end_date=($last_day $last_month $last_year)
 
-                    source ./event_task_saving.sh 
+                    source monthly/event_task_saving.sh  
                     save_task_json copy_start_date[@] new_end_date[@] "${view_task_name[index]}" "${view_task_colour[index]}"
                     sleep 1
                     break
@@ -607,7 +607,7 @@ function editing_tasks {
                     number_of_tasks=$(( $number_of_tasks - 1 ))
                     echo $number_of_tasks > "./saves/number_of_tasks.txt"
 
-                    source ./event_task_saving.sh 
+                    source monthly/event_task_saving.sh 
                     save_task_json copy_start_date[@] copy_end_date[@] "${view_task_name[index]}" "$proper_colour_name"
                     sleep 1
                     break
@@ -632,14 +632,14 @@ function editing_tasks {
 
                             read number_of_tasks < "./saves/number_of_tasks.txt"
                             number_of_tasks=$(( $number_of_tasks - 1 ))
-                            echo $number_of_events > "./saves/number_of_tasks.txt"
+                            echo $number_of_tasks > "./saves/number_of_tasks.txt"
                             
-                            echo "Event deleted!"
+                            echo "Task deleted!"
                             sleep 1
                             break
                         ;;
                         n)
-                            echo "Event NOT deleted!"
+                            echo "Task NOT deleted!"
                             sleep 1 
                         ;;
                     esac

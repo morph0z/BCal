@@ -124,7 +124,7 @@ function setting_by_date {
     start_date=($first_day $first_month $first_year)
     end_date=($last_day $last_month $last_year)
 
-    source ./event_task_saving.sh 
+    source monthly/event_task_saving.sh 
     save_task_json start_date[@] end_date[@] "$task_name" "$proper_colour_name"
 }
 
@@ -219,7 +219,7 @@ function setting_by_length {
                 start_date=($first_day $first_month $first_year)
                 end_date=($ending_day $ending_month $ending_year)
 
-                source ./event_task_saving.sh 
+                source monthly/event_task_saving.sh 
                 save_task_json start_date[@] end_date[@] "$task_name" "$proper_colour_name"
                 break
             ;;
@@ -251,7 +251,7 @@ function setting_by_length {
                 start_date=($first_day $first_month $first_year)
                 end_date=($ending_day $ending_month $ending_year)
 
-                source ./event_task_saving.sh 
+                source monthly/event_task_saving.sh 
                 save_task_json start_date[@] end_date[@] "$task_name" "$proper_colour_name"
                 break
             ;;
