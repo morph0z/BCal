@@ -12,6 +12,6 @@ REQUIREMENTS
 DOWNLOAD INSTRUCTIONS
 
 - run ```curl -L https://github.com/morph0z/BCal/releases/download/release/BCal.tar.gz > bump.tar.gz```
-- extract the folder and open ```cd Bump/``` then run ```./bump.sh```
+- extract the folder and open ```cd Bump/BCal-release``` then run ```./bump.sh```
 
-- OR use the one line download: ```curl -L https://github.com/morph0z/BCal/releases/download/release/BCal.tar.gz > BCal.tar.gz && tar -xvf BCal.tar.gz --one-top-level && rm BCal.tar.gz && cd BCal/ && ./bcal.sh```
+- OR use the one line download: ```curl -L https://github.com/morph0z/BCal/archive/refs/tags/release.tar.gz > BCal.tar.gz && tar -xvf BCal.tar.gz --one-top-level && rm BCal.tar.gz && cd BCal/BCal-release && ./bcal.sh```
