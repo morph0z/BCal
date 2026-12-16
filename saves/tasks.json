@@ -1,24 +1,14 @@
 {
   "tasks": [
     {
-      "name": "test increase agin",
-      "startingDay": 15,
-      "startingMonth": 12,
+      "name": "school proj",
+      "startingDay": 5,
+      "startingMonth": 7,
       "startingYear": 2026,
-      "endingDay": 18,
-      "endingMonth": 12,
+      "endingDay": 8,
+      "endingMonth": 7,
       "endingYear": 2026,
       "colour": "Blue"
-    },
-    {
-      "name": "test inc please",
-      "startingDay": 19,
-      "startingMonth": 12,
-      "startingYear": 2026,
-      "endingDay": 21,
-      "endingMonth": 12,
-      "endingYear": 2026,
-      "colour": "Magenta"
     }
   ]
 }

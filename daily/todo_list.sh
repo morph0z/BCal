@@ -1,21 +1,54 @@
 #!/bin/bash
 
+source daily/todo_list_saving.sh
 
-todo_for_today=("go on walk" "hang out with frank" "eat hotdog")
-todo_done=(- - -)
+path_todo_file="./saves/todos.json"
+declare -x num_todo_path="./saves/number_of_todos.txt"
+if [[ -e $num_todo_path ]]; then
+    declare -i number_of_todos
+    read number_of_todos < $num_todo_path
+fi
+
+if [[ ! -e $path_todo_file ]]; then
+    declare -ax todo_list=()
+    declare -ax todo_done=()
+else
+    declare -ax todo_list=()
+    declare -ax todo_done=()
+    for ((i=0; i<$number_of_todos; i++)); do
+        todo_list+=("$(jq '.todo['"$i"'].name' $path_todo_file)")
+        todo_done+=("$(jq '.todo['"$i"'].status' $path_todo_file)")
+    done
+fi
 
 print_out_to_do_list () {
 
+    declare -i number_of_todos
+    read number_of_todos < $num_todo_path
+
+    declare -ax todo_list=()
+    declare -ax todo_done=()
+
+    for ((i=0; i<$number_of_todos; i++)); do
+        todo_list+=("$(jq '.todo['"$i"'].name' $path_todo_file)")
+        todo_done+=("$(jq '.todo['"$i"'].status' $path_todo_file)")
+    done
+
+    echo TODO:
+    echo __________________________________
     echo
+
     declare -i item_index=0
 
-    for item in "${todo_for_today[@]}"; do
-        echo -e "$item_index| $item [${todo_done[item_index]}]"
+    for item in "${todo_list[@]}"; do
+        item_name=$(echo "$item" | tr -d '"')
+        item_status=$(echo -e "${todo_done[item_index]}" | tr -d '"')
+        echo -e "$item_index| $item_name [$item_status]"
         echo
         item_index+=1
     done
 
-    if [[ "${#todo_for_today[@]}" -eq 0 ]]; then
+    if [[ "${#todo_list[@]}" -eq 0 ]]; then
         echo Nothing to-do!
     fi
 
@@ -32,12 +65,12 @@ todo_options='
 [5] Exit
 '
 
+
 while true; do
     clear
+
     print_out_to_do_list
-
     echo "$todo_options"
-
     read -n 1 -p "What to do! " option
 
     case $option in
@@ -45,74 +78,63 @@ while true; do
             echo
             read -p "I got to: " add_todo
 
-            todo_for_today+=("$add_todo")
-            todo_done+=(-)
-
+            save_todo_list "$add_todo" "-"
+            
             echo Added!
             sleep 0.5
+            continue
         ;;
 
         2)
             echo
             read -p "Index: " remove_todo
 
-            if [[ $remove_todo -gt $(( ${#todo_for_today[@]} - 1 )) ]]; then
+            if [[ $remove_todo -gt $(( $number_of_todos - 1 )) ]]; then
                 echo "No item with that index!"
                 sleep 1
                 continue
             fi
 
-            for index in "${!todo_for_today[@]}"; do 
-                if [[ $index -eq $remove_todo ]]; then unset "todo_for_today[index]"; fi
-            done
-
-            for i in "${!todo_for_today[@]}"; do temp+=( "${todo_for_today[i]}" ); done
-            todo_for_today=("${temp[@]}")
-            unset temp
-
-
-
-            for index in "${!todo_done[@]}"; do 
-                if [[ $index -eq $remove_todo ]]; then unset "todo_done[index]"; fi
-            done
-
-            for i in "${!todo_done[@]}"; do temp+=( "${todo_done[i]}" ); done
-            todo_done=("${temp[@]}")
-            unset temp
+            remove_item_from_todo_list $remove_todo todo_list[@]
 
             echo
             echo Removed!
             sleep 0.5
+            continue
         ;;
 
         3)
             echo
             read -p "Index: " update_todo
 
-            if [[ $update_todo -gt $(( ${#todo_for_today[@]} - 1 )) ]]; then
+            if [[ $update_todo -gt $(( $number_of_todos - 1 )) ]]; then
                 echo "No item with that index!"
                 sleep 1
                 continue
             fi
-
-            todo_for_today[update_todo]="${todo_for_today[update_todo]}"
-            todo_done[update_todo]="\e[32m✓\e[0m"
+            
+            update_item_status_todo_list $update_todo "\e[32m✓\e[0m"
+            continue
         ;;
 
         4)
             echo
+            echo $number_of_todos
+
             read -p "Index: " update_todo
 
-            if [[ $update_todo -gt $(( ${#todo_for_today[@]} - 1 )) ]]; then
+            if [[ $update_todo -gt $(( $number_of_todos - 1 )) ]]; then
                 echo "No item with that index!"
                 sleep 1
                 continue
             fi
 
-            todo_for_today[update_todo]="${todo_for_today[update_todo]}"
-            todo_done[update_todo]="\e[0m-\e[0m"
+            update_item_status_todo_list $update_todo "-"
+            continue
         ;;
 
-        5)break;;
+    
+        5)echo; echo SAVED!;  sleep 1; break ;;
     esac 
+
 done

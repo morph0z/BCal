@@ -62,6 +62,7 @@ function setting_by_date {
         esac
         if [[ $first_year -gt 9999 ]]; then echo -e "\e[31mYou're not immortal!\e[0m"; continue; fi
         if [[ $first_year -le 0 ]]; then echo -e "\e[31mThe earth wasn't made yet!\e[0m"; continue; fi
+        if [[ ! $first_year =~ ^[0-9]+$ ]]; then echo -e "\e[31mNot a number!\e[0m"; continue; fi
         if [[ ! -z $first_year ]]; then break; fi
     done
 
@@ -71,14 +72,16 @@ function setting_by_date {
         read -p "Starting month (1-12): " first_month
         if [[ $first_month -gt 12 || $first_month -le 0 ]]; then echo -e '\e[31mInvalid month!\e[0m'; continue; fi
         days_in_chosen_month=$(cal $first_month $first_year |grep -E -v [a-z] |wc -w)
+        if [[ ! $first_month =~ ^[0-9]+$ ]]; then echo -e "\e[31mNot a number!\e[0m"; continue; fi
         if [[ ! -z $first_month ]]; then break; fi
     done
 
     #Date-Day----------
     while true; do
         declare -i first_day
-        read -p "Day (1-~31): " first_day
+        read -p "Day (1-$days_in_chosen_month): " first_day
         if [[ $first_day -gt $days_in_chosen_month || $first_day -le 0 ]]; then echo -e '\e[31mInvalid day!\e[0m'; continue; fi
+        if [[ ! $first_day =~ ^[0-9]+$ ]]; then echo -e "\e[31mNot a number!\e[0m"; continue; fi
         if [[ ! -z $first_day ]]; then break; fi
     done
 
@@ -95,6 +98,7 @@ function setting_by_date {
         if [[ $first_year -gt $last_year ]]; then echo -e "\e[31mCan't end in the past!\e[0m"; continue; fi
         if [[ $last_year -gt 9999 ]]; then echo -e "\e[31mYour not immortal!\e[0m"; continue; fi
         if [[ $last_year -le 0 ]]; then echo -e "\e[31mThe earth wasn't made yet!\e[0m"; continue; fi
+        if [[ ! $last_year =~ ^[0-9]+$ ]]; then echo -e "\e[31mNot a number!\e[0m"; continue; fi
         if [[ ! -z $last_year ]]; then break; fi
     done
 
@@ -107,17 +111,19 @@ function setting_by_date {
         fi
         if [[ $last_month -gt 12 || $last_month -le 0 ]]; then echo -e '\e[31mInvalid month!\e[0m'; continue; fi
         days_in_chosen_month=$(cal $last_month $last_year |grep -E -v [a-z] |wc -w)
+        if [[ ! $last_month =~ ^[0-9]+$ ]]; then echo -e "\e[31mNot a number!\e[0m"; continue; fi
         if [[ ! -z $last_month ]]; then break; fi
     done
 
     #Date-End-Day----------
     while true; do
         declare -i last_day
-        read -p "Day (1-~31): " last_day
+        read -p "Day (1-$days_in_chosen_month): " last_day
         if [[ $first_month -eq $last_month ]]; then
             if [[ $first_day -gt $last_day ]]; then echo -e "\e[31mCan't end in the past!\e[0m"; continue; fi
         fi
         if [[ $last_day -gt $days_in_chosen_month || $last_day -le 0 ]]; then echo -e '\e[31mInvalid day!\e[0m'; continue; fi
+        if [[ ! $last_day =~ ^[0-9]+$ ]]; then echo -e "\e[31mNot a number!\e[0m"; continue; fi
         if [[ ! -z $last_day ]]; then break; fi
     done
 
@@ -167,6 +173,7 @@ function setting_by_length {
         esac
         if [[ $first_year -gt 9999 ]]; then echo -e "\e[31mYou're not immortal!\e[0m"; continue; fi
         if [[ $first_year -le 0 ]]; then echo -e "\e[31mThe earth wasn't made yet!\e[0m"; continue; fi
+        if [[ ! $first_year =~ ^[0-9]+$ ]]; then echo -e "\e[31mNot a number!\e[0m"; continue; fi
         if [[ ! -z $first_year ]]; then break; fi
     done
 
@@ -176,6 +183,7 @@ function setting_by_length {
         read -p "Starting month (1-12): " first_month
         if [[ $first_month -gt 12 || $first_month -le 0 ]]; then echo -e '\e[31mInvalid month!\e[0m'; continue; fi
         days_in_chosen_month=$(cal $first_month $first_year |grep -E -v [a-z] |wc -w)
+        if [[ ! $first_month =~ ^[0-9]+$ ]]; then echo -e "\e[31mNot a number!\e[0m"; continue; fi
         if [[ ! -z $first_month ]]; then break; fi
     done
 
@@ -184,6 +192,7 @@ function setting_by_length {
         declare -i first_day
         read -p "Day (1-~31): " first_day
         if [[ $first_day -gt $days_in_chosen_month || $first_day -le 0 ]]; then echo -e '\e[31mInvalid day!\e[0m'; continue; fi
+        if [[ ! $first_day =~ ^[0-9]+$ ]]; then echo -e "\e[31mNot a number!\e[0m"; continue; fi
         if [[ ! -z $first_day ]]; then break; fi
     done
 

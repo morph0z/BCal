@@ -75,7 +75,7 @@ edit_options="
 
 edit_options_event="
 [1] Backwards an event
-[2] Forwards and event
+[2] Forwards an event
 
 [3] Change name
 
@@ -90,8 +90,8 @@ edit_options_event="
 "
 
 edit_options_task="
-[1] Backwards an task
-[2] Forwards and task
+[1] Backwards a task
+[2] Forwards a task
 
 [3] Change name
 
@@ -174,7 +174,7 @@ function editing_events {
                     sleep 1
                     break
                 else
-                    echo "Can't change date!"
+                    echo "Can't change name!"
                     sleep 1
                 fi
             ;;
@@ -188,7 +188,7 @@ function editing_events {
                     declare -i month=$(date +%m)
 
                     echo
-                    read -p "Ends this year? (y/n): " same_year
+                    read -p "Starts this year? (y/n): " same_year
                     declare -i start_year
                     case $same_year in
                         n|N|no|No|NO|nah)echo; read -p "Start year (XXXX): " start_year;;
@@ -233,7 +233,7 @@ function editing_events {
                     sleep 1
                     break
                 else
-                    echo "Can't date!"
+                    echo "Can't change name!"
                     sleep 1
                 fi
             ;;

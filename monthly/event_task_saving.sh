@@ -167,4 +167,3 @@ save_task_json () {
 
 #Init-If-Doesn't-Exist------------------------------------------------
 if [[ -z "$(ls -A saves)" ]]; then initilize_json_save; fi   
-    

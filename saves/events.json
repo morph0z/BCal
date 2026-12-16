@@ -1,3 +1,24 @@
 {
-  "events": []
+  "events": [
+    {
+      "name": "check edit",
+      "startingDay": 4,
+      "startingMonth": 12,
+      "startingYear": 2026,
+      "endingDay": 11,
+      "endingMonth": 12,
+      "endingYear": 2026,
+      "colour": "Cyan"
+    },
+    {
+      "name": "test anywhere",
+      "startingDay": 3,
+      "startingMonth": 4,
+      "startingYear": 2026,
+      "endingDay": 6,
+      "endingMonth": 4,
+      "endingYear": 2026,
+      "colour": "Green"
+    }
+  ]
 }

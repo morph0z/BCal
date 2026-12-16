@@ -18,7 +18,6 @@ while true; do
     day=$day_pos
     date=$date_pos
     month=$month_pos
-
     month_text=${month_arr[month]}
 
     days_in_month=$(cal $month_pos $year |grep -E -v [a-z] |wc -w)
