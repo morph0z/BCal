@@ -1,3 +1,6 @@
+
+<img width="462" height="290" alt="Screenshot_20261215_194305" src="https://github.com/user-attachments/assets/f4dbf7af-36c8-4337-8841-0c5a8f784de7" />
+
 A calender and schedualing program that resides entirely within the command-line. Similar to Google calender.
 
 REQUIREMENTS
