@@ -27,6 +27,7 @@ get_print_color() {
     declare -i hour_of_day=$1
 
     declare -i marker_index=0
+    if [[ -z $number_of_markers ]]; then return; fi
     for ((marker_index=0; marker_index<$number_of_markers; marker_index++)); do
         declare -i marker_start_hour=${view_marker_start_times[marker_index]}
         declare -i marker_end_hour=${view_marker_end_times[marker_index]}
@@ -199,8 +200,10 @@ create_day_grid () {
                 #
                 #
                 #color_units $i $date_yesterday
+                if [[ -z $num_time_marker_path ]]; then break; fi
                 if [[ $j -eq 1 ]]; then
                     found=false
+                    
                     for ((n=0; n<$number_of_time_markers; n++)); do
                         if [[ $date_yesterday -eq ${view_marker_dates[n]} ]]; then
                             color_units $i $date_yesterday

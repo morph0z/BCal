@@ -1,14 +1,1 @@
-{
-  "tasks": [
-    {
-      "name": "school proj",
-      "startingDay": 5,
-      "startingMonth": 7,
-      "startingYear": 2026,
-      "endingDay": 8,
-      "endingMonth": 7,
-      "endingYear": 2026,
-      "colour": "Blue"
-    }
-  ]
-}
+{ "tasks": [] }

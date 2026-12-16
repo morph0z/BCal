@@ -18,7 +18,7 @@ initilize_json_save () {
         rm temp.txt
     fi
 
-    if [[ ! -e $path_time_marker_file ]]; then
+    if [[ ! -e $num_time_marker_path ]]; then
         touch $num_time_marker_path
         echo 0 > $num_time_marker_path
         declare -i number_of_time_markers

@@ -1,8 +1,1 @@
-{
-  "todo": [
-    {
-      "name": "math hw",
-      "status": "\\e[32m✓\\e[0m"
-    }
-  ]
-}
+{ "todo": [] }

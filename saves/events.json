@@ -1,24 +1,14 @@
 {
   "events": [
     {
-      "name": "check edit",
-      "startingDay": 4,
+      "name": "BASHED",
+      "startingDay": 15,
       "startingMonth": 12,
       "startingYear": 2026,
-      "endingDay": 11,
-      "endingMonth": 12,
-      "endingYear": 2026,
+      "endingDay": 28,
+      "endingMonth": 2,
+      "endingYear": 2027,
       "colour": "Cyan"
-    },
-    {
-      "name": "test anywhere",
-      "startingDay": 3,
-      "startingMonth": 4,
-      "startingYear": 2026,
-      "endingDay": 6,
-      "endingMonth": 4,
-      "endingYear": 2026,
-      "colour": "Green"
     }
   ]
 }
